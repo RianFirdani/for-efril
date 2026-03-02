@@ -1,0 +1,118 @@
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{
+height:100vh;
+background:linear-gradient(135deg,#ffe6f0,#fff5f9);
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+position:relative;
+}
+
+/* Floating hearts */
+.heart{
+position:absolute;
+bottom:-20px;
+font-size:18px;
+animation:floatUp linear infinite;
+opacity:.7;
+}
+@keyframes floatUp{
+to{transform:translateY(-110vh);opacity:0}
+}
+
+/* Container */
+.container{text-align:center;z-index:2}
+h2{
+color:#ff4d88;
+margin-bottom:20px;
+font-size:clamp(22px,5vw,30px);
+}
+
+/* Envelope */
+.envelope{
+width:200px;
+cursor:pointer;
+transition:.5s;
+animation:wiggle 2s infinite;
+}
+.envelope:hover{transform:scale(1.1)}
+@keyframes wiggle{
+0%,100%{transform:rotate(0)}
+25%{transform:rotate(2deg)}
+75%{transform:rotate(-2deg)}
+}
+
+/* Popup */
+.popup{
+position:fixed;
+top:50%;left:50%;
+transform:translate(-50%,-50%) scale(0);
+background:white;
+padding:25px;
+border-radius:25px;
+box-shadow:0 15px 40px rgba(0,0,0,.15);
+width:90%;max-width:350px;
+transition:.4s;
+text-align:center;
+z-index:10;
+}
+.popup.active{
+transform:translate(-50%,-50%) scale(1);
+}
+
+button{
+padding:10px 18px;
+margin:10px;
+border:none;
+border-radius:20px;
+cursor:pointer;
+transition:.3s;
+}
+.yes{background:#ff6fa5;color:white}
+.no{background:#d9b3ff;color:white;position:relative}
+button:hover{transform:scale(1.1)}
+
+.overlay{
+position:fixed;
+width:100%;height:100%;
+background:rgba(0,0,0,.3);
+display:none;
+}
+.overlay.active{display:block}
+
+/* Hug image */
+.hug-img{width:100px;margin-bottom:10px}
+
+/* Gallery */
+.gallery{
+display:flex;
+gap:10px;
+margin-top:15px;
+justify-content:center;
+flex-wrap:wrap;
+}
+.gallery img{
+width:80px;
+height:80px;
+object-fit:cover;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,.1);
+transition:.3s;
+}
+.gallery img:hover{transform:scale(1.1)}
+
+/* Story slide */
+.slide{display:none}
+.slide.active{display:block}
+
+/* Confetti */
+.confetti{
+position:fixed;
+width:8px;height:8px;
+top:-10px;
+animation:fall 3s linear forwards;
+}
+@keyframes fall{
+to{transform:translateY(110vh) rotate(720deg)}
+}
